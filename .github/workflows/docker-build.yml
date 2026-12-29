@@ -18,4 +18,12 @@ jobs:
         run: docker build -t linear-regression-ml:latest .
 
       - name: Run ML Container
-        run: docker run --rm linear-regression-ml:latest
+        run: |
+         docker run -d --name ml-api -p 8000:8000 linear-regression-ml:latest 
+         
+         sleep 10
+
+         curl --fail http://localhost:8000/health
+
+         docker stop ml-api
+         docker rm ml-api
