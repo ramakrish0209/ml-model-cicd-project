@@ -111,7 +111,7 @@ print(prediction)
 import joblib
 joblib.dump(model, "model.pkl")
 
-print("Model saved successfully as model.pkl")
+print("Model saved as successfully as model.pkl")
 
 
 # In[ ]:
